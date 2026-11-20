@@ -41,7 +41,7 @@ stateDiagram-v2
     state "No carro" as CARRO
     state CARRO {
         state "12 V do carro" as V12
-        V12 : acendedor ou pino 16 da tomada OBD-II
+        V12 : acendedor (desliga junto com a chave)
         state "Tomada OBD-II" as OBD
         OBD : rede CAN do carro, 500 kbit/s
     }
@@ -52,18 +52,22 @@ stateDiagram-v2
         ALIM : carregador USB 54 W e conversor LM2596 (sem fusível externo na linha Pi-ESP32)
         state "Raspberry Pi 4" as PI
         PI : visão, eventos e envio, com Wi-Fi integrado
-        state "Cartão microSD 128 GB" as SD
-        SD : banco de dados e fotos (slot interno Pi)
+        state "Cartão microSD 128 GB da Pi" as SD
+        SD : banco de dados e fotos (slot interno da Pi)
+        state "Transistor" as TR
+        TR : aciona o botão de ligar do modem
+        state "Módulo 4G e GPS A7670SA" as LTE
+        LTE : internet pela rede celular, com chip de dados, e posição pelo GPS
         state "ESP32" as ESP
         ESP : aquisição dos dados do carro
-        state "IMU 6 eixos (ADXL345)" as IMU
+        state "Cartão microSD do ESP32" as SD_ESP
+        SD_ESP : grava os dados do carro
+        state "Acelerômetro de 3 eixos (ADXL345)" as IMU
         IMU : aceleração e dinâmica veicular
+        state "Conversor de nível" as CONV
+        CONV : 3,3 V do ESP32 para 5 V do módulo CAN
         state "Módulo CAN (MCP2515 + TJA1050)" as CANT
         CANT : interface SPI com transceptor para rede CAN
-        state "Receptor GNSS" as GNSS
-        GNSS : posição, hora e pulso PPS
-        state "Módulo 4G A7670E" as LTE
-        LTE : internet pela rede celular, com chip de dados
     }
 
     state "Fora do gabinete" as FORA
@@ -77,20 +81,26 @@ stateDiagram-v2
     V12 --> ALIM : 12 V
     ALIM --> PI : 5 V pelo USB-C
     ALIM --> LTE : 5 V, ramo próprio
-    PI --> ESP : Cabo USB (dados, 5 V e GND comum - sem fusível e sem UART)
+    PI --> ESP : Cabo USB (dados, 5 V e GND comum - sem fusível e sem fios de UART nos pinos)
     ESP --> PI : Leituras e telemetria via USB serial
     CAM --> PI : Cabo flat CSI
-    GNSS --> PI : UART e PPS
     PI --> LTE : Cabo USB (porta USB2.0_1)
+    PI --> TR : GPIO
+    TR --> LTE : PWRKEY (botão de ligar)
     PI --> SD : Slot do cartão microSD
-    IMU --> ESP : I²C (GPIO21 SDA, GPIO22 SCL, 3V3 no CS e GND)
-    ESP --> CANT : SPI (GPIO25 CS, GPIO23 SI, GPIO19 SO, GPIO18 SCK, GND pino 14)
+    IMU --> ESP : I²C (GPIO21 SDA, GPIO22 SCL, 3V3 no VCC e no CS e GND)
+    ESP --> SD_ESP : SPI (GPIO26 CS, GPIO33 MOSI, GPIO32 MISO, GPIO27 SCK)
+    ESP --> CONV : SPI em 3,3 V (GPIO25 CS, GPIO23 SI, GPIO19 SO, GPIO18 SCK, GND pino 14)
+    CONV --> CANT : SPI em 5 V
     CANT --> OBD : CAN-H (pino 8 para pino 6) e CAN-L (pino 9 para pino 14)
-    ANT_GNSS --> GNSS
+    ANT_GNSS --> LTE : GPS
     ANT_LTE --> LTE
 
-    note right of GABINETE
-        A Raspberry Pi conecta ao ESP32 diretamente por cabo USB, que já realiza
-        as conexões de GND, provê alimentação 5 V e canal de dados (sem fusíveis e sem UART por GPIO).
-        O módulo CAN conecta ao ESP32 via SPI com pinos definidos no esquemático.
-    end note
+    state "Observações" as OBS
+    OBS : A Raspberry Pi liga ao ESP32 por cabo USB, que leva dados, 5 V e GND (sem fusível e sem fios de UART nos pinos).
+    OBS : O GPS é o do próprio módulo 4G: a antena GNSS liga direto nele.
+    OBS : É a Raspberry Pi que liga o modem, por um GPIO e um transistor no PWRKEY.
+    OBS : O ESP32 tem o seu próprio cartão microSD, num segundo barramento SPI.
+    OBS : O módulo CAN conecta ao ESP32 via SPI, pelo conversor de nível, com pinos definidos no esquemático.
+    classDef nota fill:#FFFFFF,stroke:#F4A261,color:#4D4D4D
+    class OBS nota

@@ -37,39 +37,36 @@ config:
     noteTextColor: "#4D4D4D"
 ---
 stateDiagram-v2
-    state "Aguardando a Raspberry Pi" as AGUARDA
-    AGUARDA : não fala com o carro
-    state "Conversando com o carro" as ATIVO
-    state "Bloqueado" as BLOQUEADO
-    BLOQUEADO : não fala mais com o carro até ser religado
-    [*] --> AGUARDA
-    AGUARDA --> ATIVO : a Raspberry Pi está conectada
-    ATIVO --> AGUARDA : a Raspberry Pi sumiu por 3 segundos
-    ATIVO --> BLOQUEADO : 3ª falha na rede, ou tentou enviar algo proibido
+    state "Módulo CAN respondendo" as CAN_OK
+    state "Falha do módulo CAN" as FALHA_CAN
+    FALHA_CAN : fica assim até religar
+    [*] --> CAN_OK
+    CAN_OK --> FALHA_CAN : o módulo CAN não responde
 
-    state ATIVO {
-        state "Escutando o carro" as ESCUTANDO
-        ESCUTANDO : só ouve, por 1 segundo
-        state "Rede incompatível" as REDE
-        REDE : velocidade diferente ou fio em curto, sem transmitir nada
-        state "Lendo o carro" as LENDO
-        LENDO : pergunta velocidade, rotação e temperatura
-        state "Carro sem resposta" as SEM_RESPOSTA
-        SEM_RESPOSTA : provavelmente desligado
-        state "Falha na rede" as FALHA
-        FALHA : volta a só ouvir e conta a falha
-        [*] --> ESCUTANDO
-        ESCUTANDO --> REDE : rede diferente do esperado
-        REDE --> ESCUTANDO : depois de 10 segundos
-        ESCUTANDO --> LENDO : tudo normal
-        LENDO --> SEM_RESPOSTA : 2 segundos sem resposta
-        SEM_RESPOSTA --> ESCUTANDO : tenta de novo em alguns segundos
-        LENDO --> FALHA : erro ao perguntar
-        FALHA --> ESCUTANDO : depois de 10 segundos
+    state CAN_OK {
+        state "Aguardando a hora" as AGUARDA
+        AGUARDA : não fala com o carro
+        state "Escutando" as ESCUTANDO
+        ESCUTANDO : só ouve, até ver movimento na rede do carro
+        state "Descobrindo" as DESCOBRINDO
+        DESCOBRINDO : pergunta ao carro quais dados ele tem
+        state "Lendo" as LENDO
+        LENDO : pergunta 8 dados do motor, 12,5 perguntas por segundo
+        state "Parado" as PARADO
+        PARADO : "carro sem resposta" (rede com movimento) ou "escutando" (rede em silêncio)
+        [*] --> AGUARDA
+        AGUARDA --> ESCUTANDO : a Raspberry Pi mandou a hora
+        ESCUTANDO --> DESCOBRINDO : viu movimento na rede
+        DESCOBRINDO --> LENDO : o carro respondeu
+        LENDO --> LENDO : um dado falhou 3 vezes / deixa de ser perguntado
+        LENDO --> PARADO : 3 perguntas seguidas sem resposta (1,2 s cada), erro na rede ou nenhum dado sobrando
+        PARADO --> DESCOBRINDO : 15 s depois, com movimento na rede
     }
 
-    note right of ATIVO
-        O ESP32 só pergunta ao carro; nunca envia comandos para ele.
-        Só a falha ao perguntar conta para o bloqueio, pois com a rede incompatível ele nem transmite.
-        Este é o comportamento projetado: no firmware, ele ainda está sendo programado.
-    end note
+    state "Observações" as OBS
+    OBS : O ESP32 só pergunta ao carro, nunca envia comandos para ele.
+    OBS : Os 8 dados: rotação, velocidade, temperatura do motor, carga, pressão da admissão, temperatura do ar, acelerador e tensão.
+    OBS : Erro na rede: para e volta a só ouvir, sem contar falhas.
+    OBS : A falha do módulo CAN pode acontecer em qualquer estado.
+    classDef nota fill:#FFFFFF,stroke:#F4A261,color:#4D4D4D
+    class OBS nota

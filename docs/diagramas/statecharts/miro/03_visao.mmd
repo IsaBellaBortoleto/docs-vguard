@@ -1,27 +1,30 @@
 stateDiagram-v2
+    state "Calibrando, carro parado olhando a estrada" as CALIBRANDO
     state "Rosto fora da imagem" as SEM_ROSTO
     state "Observando o rosto" as OBSERVANDO
 
-    [*] --> SEM_ROSTO
+    [*] --> CALIBRANDO : sem calibração salva
+    [*] --> SEM_ROSTO : calibração já salva
+    CALIBRANDO --> SEM_ROSTO : calibração concluída
     SEM_ROSTO --> OBSERVANDO : rosto encontrado
     OBSERVANDO --> SEM_ROSTO : rosto sumiu da imagem
 
     state OBSERVANDO {
         state "Atento" as ATENTO
-        state "Olhos fechados ou bocejo" as OLHOS
-        state "Cabeça virada" as CABECA
+        state "Bocejando" as BOCEJO
+        state "Cabeça virada ou baixa" as CABECA
 
         [*] --> ATENTO
-        ATENTO --> OLHOS : fechou os olhos ou bocejou
-        OLHOS --> ATENTO : abriu os olhos
-        ATENTO --> CABECA : virou a cabeça
+        ATENTO --> BOCEJO : abriu a boca
+        BOCEJO --> ATENTO : fechou a boca
+        ATENTO --> CABECA : virou ou baixou a cabeça
         CABECA --> ATENTO : olhou para a frente
 
-        state OLHOS {
+        state BOCEJO {
             state "Contando o tempo" as CONTA_SONO
             state "Sonolento, registra evento com foto" as SONO
             [*] --> CONTA_SONO
-            CONTA_SONO --> SONO : 1 s de olhos fechados ou 1,5 s de bocejo
+            CONTA_SONO --> SONO : 1,5 s de bocejo
         }
 
         state CABECA {

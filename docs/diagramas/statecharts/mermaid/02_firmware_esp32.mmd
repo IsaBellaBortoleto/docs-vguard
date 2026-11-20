@@ -79,9 +79,10 @@ stateDiagram-v2
         }
     }
 
-    note right of FUNCIONANDO
-        As três partes funcionam ao mesmo tempo e de forma independente:
-        um defeito no sensor de movimento não interrompe a leitura do motor.
-        O ESP32 só pergunta ao carro; nunca envia comandos para ele.
-        O detalhe de "Conversando com o carro" está no diagrama 2b.
-    end note
+    state "Observações" as OBS
+    OBS : As três partes funcionam ao mesmo tempo e de forma independente.
+    OBS : Um defeito no sensor de movimento não interrompe a leitura do motor.
+    OBS : O ESP32 só pergunta ao carro, nunca envia comandos para ele.
+    OBS : O detalhe de "Conversando com o carro" está no diagrama 2b.
+    classDef nota fill:#FFFFFF,stroke:#B39DDB,color:#4A4458
+    class OBS nota

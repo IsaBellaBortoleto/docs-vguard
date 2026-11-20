@@ -37,43 +37,65 @@ config:
     noteTextColor: "#4D4D4D"
 ---
 stateDiagram-v2
+    state "Calibrando" as CALIBRANDO
+    CALIBRANDO : carro parado, olhando a estrada por 3 s (medir os olhos fechados é opcional)
+    state "Conferindo" as CONFERINDO
+    CONFERINDO : pede olhar para o lado, bocejar e olhar para a frente, sem registrar evento
+    state "Detecção parada" as PARADA
+    PARADA : sem tela não dá para calibrar
     state "Rosto fora da imagem" as SEM_ROSTO
     state "Observando o rosto" as OBSERVANDO
 
-    [*] --> SEM_ROSTO
+    [*] --> CALIBRANDO : sem calibração salva, com tela
+    [*] --> PARADA : sem calibração salva e sem tela
+    [*] --> SEM_ROSTO : calibração já salva para esta câmera
+    CALIBRANDO --> CONFERINDO : calibração concluída
+    CONFERINDO --> SEM_ROSTO : conferência concluída
     SEM_ROSTO --> OBSERVANDO : rosto encontrado
     OBSERVANDO --> SEM_ROSTO : rosto sumiu da imagem
 
     state OBSERVANDO {
-        state "Atento" as ATENTO
-        state "Olhos fechados ou bocejo" as OLHOS
-        state "Cabeça virada" as CABECA
-
-        [*] --> ATENTO
-        ATENTO --> OLHOS : fechou os olhos ou bocejou
-        OLHOS --> ATENTO : abriu os olhos
-        ATENTO --> CABECA : virou a cabeça
-        CABECA --> ATENTO : olhou para a frente
-
-        state OLHOS {
-            state "Contando o tempo" as CONTA_SONO
-            state "Sonolento" as SONO
-            SONO : registra um evento de fadiga com foto
-            [*] --> CONTA_SONO
-            CONTA_SONO --> SONO : 1 s de olhos fechados ou 1,5 s de bocejo
+        state "Boca" as BOCA
+        state BOCA {
+            state "Boca fechada" as BOCA_OK
+            state "Bocejando" as BOCEJO
+            [*] --> BOCA_OK
+            BOCA_OK --> BOCEJO : abriu a boca
+            BOCEJO --> BOCA_OK : fechou a boca
+            state BOCEJO {
+                state "Contando o tempo" as CONTA_SONO
+                state "Sonolento" as SONO
+                SONO : registra um evento de fadiga com foto
+                [*] --> CONTA_SONO
+                CONTA_SONO --> SONO : 1,5 s de bocejo
+            }
         }
-
-        state CABECA {
-            state "Contando o tempo" as CONTA_DISTRACAO
-            state "Distraído" as DISTRAIDO
-            DISTRAIDO : registra um evento de distração com foto
-            [*] --> CONTA_DISTRACAO
-            CONTA_DISTRACAO --> DISTRAIDO : mais de 2 s
+        --
+        state "Cabeça" as CAB
+        state CAB {
+            state "Olhando para a frente" as FRENTE
+            state "Cabeça virada ou baixa" as CABECA
+            [*] --> FRENTE
+            FRENTE --> CABECA : virou ou baixou a cabeça
+            CABECA --> FRENTE : olhou para a frente
+            state CABECA {
+                state "Contando o tempo" as CONTA_DISTRACAO
+                state "Distraído" as DISTRAIDO
+                DISTRAIDO : registra um evento de distração com foto
+                [*] --> CONTA_DISTRACAO
+                CONTA_DISTRACAO --> DISTRAIDO : mais de 2 s
+            }
         }
     }
 
-    note right of OBSERVANDO
-        Piscadas e interrupções muito curtas (menos de 0,15 s) não zeram a contagem.
-        Cada tipo de evento é registrado no máximo uma vez a cada 5 segundos.
-        Tempos iniciais, a ajustar nos testes.
-    end note
+    state "Observações" as OBS
+    OBS : A boca e a cabeça são acompanhadas ao mesmo tempo.
+    OBS : Cabeça virada ou baixa: mais de 25° para o lado ou 20° para cima ou para baixo, contados da postura calibrada.
+    OBS : Olhos fechados não geram evento: só aumentam a gravidade de uma distração, se os olhos foram calibrados.
+    OBS : Durante um bocejo longo a distração não é registrada: a fadiga tem prioridade.
+    OBS : Piscadas e interrupções muito curtas (menos de 0,15 s) não zeram a contagem.
+    OBS : Cada episódio gera um evento só. Cada tipo, no máximo uma vez a cada 5 segundos.
+    OBS : Durante a calibração e a conferência nenhum evento é registrado.
+    OBS : Tempos iniciais, a ajustar nos testes.
+    classDef nota fill:#FFFFFF,stroke:#F4A261,color:#4D4D4D
+    class OBS nota

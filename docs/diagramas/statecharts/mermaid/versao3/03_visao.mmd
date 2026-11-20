@@ -34,30 +34,34 @@ config:
     noteTextColor: "#4D4D4D"
 ---
 stateDiagram-v2
+    state "Calibrando" as CALIBRANDO
+    CALIBRANDO : carro parado, olhando a estrada por 3 s (medir os olhos fechados é opcional)
     state "Rosto fora da imagem" as SEM_ROSTO
     state "Observando o rosto" as OBSERVANDO
 
-    [*] --> SEM_ROSTO
+    [*] --> CALIBRANDO : sem calibração salva
+    [*] --> SEM_ROSTO : calibração já salva
+    CALIBRANDO --> SEM_ROSTO : calibração concluída
     SEM_ROSTO --> OBSERVANDO : rosto encontrado
     OBSERVANDO --> SEM_ROSTO : rosto sumiu da imagem
 
     state OBSERVANDO {
         state "Atento" as ATENTO
-        state "Olhos fechados ou bocejo" as OLHOS
-        state "Cabeça virada" as CABECA
+        state "Bocejando" as BOCEJO
+        state "Cabeça virada ou baixa" as CABECA
 
         [*] --> ATENTO
-        ATENTO --> OLHOS : fechou os olhos ou bocejou
-        OLHOS --> ATENTO : abriu os olhos
-        ATENTO --> CABECA : virou a cabeça
+        ATENTO --> BOCEJO : abriu a boca
+        BOCEJO --> ATENTO : fechou a boca
+        ATENTO --> CABECA : virou ou baixou a cabeça
         CABECA --> ATENTO : olhou para a frente
 
-        state OLHOS {
+        state BOCEJO {
             state "Contando o tempo" as CONTA_SONO
             state "Sonolento" as SONO
             SONO : registra um evento de fadiga com foto
             [*] --> CONTA_SONO
-            CONTA_SONO --> SONO : 1 s de olhos fechados ou 1,5 s de bocejo
+            CONTA_SONO --> SONO : 1,5 s de bocejo
         }
 
         state CABECA {
@@ -69,8 +73,13 @@ stateDiagram-v2
         }
     }
 
-    note right of OBSERVANDO
-        Piscadas e interrupções muito curtas (menos de 0,15 s) não zeram a contagem.
-        Cada tipo de evento é registrado no máximo uma vez a cada 5 segundos.
-        Tempos iniciais, a ajustar nos testes.
-    end note
+    state "Observações" as OBS
+    OBS : Cabeça virada ou baixa: mais de 25° para o lado ou 20° para cima ou para baixo, contados da postura calibrada.
+    OBS : Olhos fechados não geram evento: só aumentam a gravidade de uma distração, se os olhos foram calibrados.
+    OBS : Durante um bocejo longo a distração não é registrada: a fadiga tem prioridade.
+    OBS : Piscadas e interrupções muito curtas (menos de 0,15 s) não zeram a contagem.
+    OBS : Cada episódio gera um evento só. Cada tipo, no máximo uma vez a cada 5 segundos.
+    OBS : Durante a calibração nenhum evento é registrado.
+    OBS : Tempos iniciais, a ajustar nos testes.
+    classDef nota fill:#FFFFFF,stroke:#FFB703,color:#4D4D4D
+    class OBS nota

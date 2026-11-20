@@ -35,18 +35,19 @@ hide empty description
 
 title <size:22><b>Monitoramento do motorista</b></size>\n<size:13><color:#7A6F99>Câmera: sinais de sono e de distração</color></size>
 
+state "Calibrando" as CALIBRANDO : carro parado, olhando a estrada por 3 s\n(medir os olhos fechados é opcional)
 state "Rosto fora da imagem" as SEM_ROSTO
 state "Observando o rosto" as OBSERVANDO <<grupo>> {
   state "Atento" as ATENTO
 
-  state "Olhos fechados ou bocejo" as OLHOS <<grupo>> {
+  state "Bocejando" as BOCEJO <<grupo>> {
     state "Contando o tempo" as CONTA_SONO
     state "Sonolento" as SONO : registra um evento\nde fadiga com foto
     [*] --> CONTA_SONO
-    CONTA_SONO -down-> SONO : 1 s de olhos fechados\nou 1,5 s de bocejo
+    CONTA_SONO -down-> SONO : 1,5 s de bocejo
   }
 
-  state "Cabeça virada" as CABECA <<grupo>> {
+  state "Cabeça virada ou baixa" as CABECA <<grupo>> {
     state "Contando o tempo" as CONTA_DISTRACAO
     state "Distraído" as DISTRAIDO : registra um evento\nde distração com foto
     [*] --> CONTA_DISTRACAO
@@ -54,19 +55,25 @@ state "Observando o rosto" as OBSERVANDO <<grupo>> {
   }
 
   [*] --> ATENTO
-  ATENTO -down-> OLHOS : fechou os olhos\nou bocejou
-  OLHOS -up-> ATENTO : abriu os olhos
-  ATENTO -down-> CABECA : virou a cabeça
+  ATENTO -down-> BOCEJO : abriu a boca
+  BOCEJO -up-> ATENTO : fechou a boca
+  ATENTO -down-> CABECA : virou ou baixou\na cabeça
   CABECA -up-> ATENTO : olhou para a frente
 }
 
-[*] --> SEM_ROSTO
+[*] --> CALIBRANDO : sem calibração\nsalva
+[*] --> SEM_ROSTO : calibração\njá salva
+CALIBRANDO -down-> SEM_ROSTO : calibração concluída
 SEM_ROSTO -down-> OBSERVANDO : rosto encontrado
 OBSERVANDO -up-> SEM_ROSTO : rosto sumiu\nda imagem
 
 note bottom of OBSERVANDO
+  Cabeça virada ou baixa: mais de 25° para o lado ou 20° para cima ou para baixo, contados da postura calibrada.
+  Olhos fechados não geram evento: só aumentam a gravidade de uma distração, se os olhos foram calibrados.
+  Durante um bocejo longo a distração não é registrada: a fadiga tem prioridade.
   Piscadas e interrupções muito curtas (menos de 0,15 segundo) não zeram a contagem.
-  Cada tipo de evento é registrado no máximo uma vez a cada 5 segundos.
+  Cada episódio gera um evento só; cada tipo, no máximo uma vez a cada 5 segundos.
+  Durante a calibração nenhum evento é registrado.
   Tempos iniciais, a ajustar nos testes.
 end note
 

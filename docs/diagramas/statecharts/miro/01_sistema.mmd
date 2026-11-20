@@ -31,9 +31,9 @@ stateDiagram-v2
             --
             state "Envio dos dados" as ENVIO
             state ENVIO {
-                state "Sem internet, guarda no cartão" as OFFLINE
-                state "4G, envia tudo" as G4
-                state "Wi-Fi, envia tudo" as WIFI
+                state "Sem internet, guarda os eventos com foto no cartão" as OFFLINE
+                state "4G, envia telemetria, saúde e eventos com foto" as G4
+                state "Wi-Fi, envia telemetria, saúde e eventos com foto" as WIFI
                 [*] --> OFFLINE
                 OFFLINE --> G4 : sinal de celular
                 OFFLINE --> WIFI : Wi-Fi conhecido

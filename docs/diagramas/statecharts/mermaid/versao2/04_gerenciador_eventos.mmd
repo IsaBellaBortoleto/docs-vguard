@@ -41,24 +41,25 @@ stateDiagram-v2
     state TUDO {
         state "Salvo no cartão" as SALVO
         SALVO : foto e dados do carro no instante do evento
-        state "Completando o registro" as COMPLETANDO
-        COMPLETANDO : guarda também os 10 segundos seguintes
         state "Esperando para enviar" as ESPERANDO
-        state "Dados enviados" as PARCIAL
-        PARCIAL : a foto vai por último e, se falhar, tenta depois
-        state "Tudo enviado" as ENVIADO
+        state "Enviado" as ENVIADO
+        ENVIADO : dados e foto chegaram juntos ao servidor
+        state "Recusado pelo servidor" as RECUSADO
+        RECUSADO : não é mais enviado, mas fica guardado no cartão
         state "Apagado do cartão" as APAGADO
         [*] --> SALVO : sono ou distração detectados
-        SALVO --> COMPLETANDO
-        COMPLETANDO --> ESPERANDO : passaram 10 segundos
-        ESPERANDO --> ESPERANDO : falhou, tenta depois
-        ESPERANDO --> PARCIAL : enviado pelo 4G ou Wi-Fi
-        PARCIAL --> ENVIADO : foto enviada
+        SALVO --> ESPERANDO : na mesma hora
+        ESPERANDO --> ESPERANDO : falhou, tenta de novo (de 60 s, dobrando até 10 min). Sem internet, confere a cada 60 s, sem aumentar a espera
+        ESPERANDO --> ENVIADO : enviado pelo 4G ou Wi-Fi
+        ESPERANDO --> RECUSADO : dados inválidos ou foto grande demais
         ENVIADO --> APAGADO : o cartão está ficando cheio
     }
 
-    note right of TUDO
-        A conexão (sem internet, 4G ou Wi-Fi) segue o diagrama 1; o 4G e o Wi-Fi enviam tudo, inclusive a foto.
-        Um envio só conta quando o servidor confirma; nada é apagado antes disso.
-        Se faltar energia, o evento continua de onde parou.
-    end note
+    state "Observações" as OBS
+    OBS : A conexão (sem internet, 4G ou Wi-Fi) segue o diagrama 1. O 4G e o Wi-Fi enviam o evento com a foto.
+    OBS : Os dados e a foto vão num único envio: ou o evento chega inteiro, ou tenta de novo.
+    OBS : O gráfico dos 10 segundos antes e depois vem da telemetria que o servidor já recebeu.
+    OBS : Um envio só conta quando o servidor confirma. Só o que já foi enviado é apagado.
+    OBS : Se faltar energia, o evento continua de onde parou.
+    classDef nota fill:#FFFFFF,stroke:#F4A261,color:#4D4D4D
+    class OBS nota

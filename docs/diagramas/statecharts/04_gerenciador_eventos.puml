@@ -54,25 +54,23 @@ state "Registro e envio" as TUDO <<grupo>> {
 
   state "Vida de um evento" as EVENTO <<grupo>> {
     state "Salvo no cartão" as SALVO : foto e dados do carro\nno instante do evento
-    state "Completando o registro" as COMPLETANDO : guarda também os\n10 segundos seguintes
     state "Esperando para enviar" as ESPERANDO
-    state "Dados enviados" as PARCIAL : a foto vai por último e,\nse falhar, tenta depois
-    state "Tudo enviado" as ENVIADO
+    state "Enviado" as ENVIADO : dados e foto chegaram\njuntos ao servidor
     state "Apagado do cartão" as APAGADO
 
     [*] --> SALVO : sono ou distração\ndetectados
-    SALVO -down-> COMPLETANDO
-    COMPLETANDO -down-> ESPERANDO : passaram\n10 segundos
-    ESPERANDO --> ESPERANDO : o envio falhou\n(tenta de novo depois)
-    ESPERANDO -down-> PARCIAL : enviado pelo\n4G ou Wi-Fi
-    PARCIAL -down-> ENVIADO : foto enviada
+    SALVO -down-> ESPERANDO : na mesma hora
+    ESPERANDO --> ESPERANDO : o envio falhou\n(tenta de novo: 60 s,\ndobrando até 10 min)
+    ESPERANDO -down-> ENVIADO : enviado pelo\n4G ou Wi-Fi
     ENVIADO -down-> APAGADO : o cartão está\nficando cheio
   }
 }
 
 note bottom of TUDO
   As duas partes acontecem ao mesmo tempo: a conexão muda durante a viagem,
-  e o evento avança sempre que há uma conexão disponível. O 4G e o Wi-Fi enviam tudo, inclusive a foto.
+  e o evento avança sempre que há uma conexão disponível. O 4G e o Wi-Fi enviam o evento com a foto.
+  Os dados e a foto vão num único envio: ou o evento chega inteiro, ou tenta de novo.
+  O gráfico dos 10 segundos antes e depois vem da telemetria que o servidor já recebeu.
   Um envio só conta quando o servidor confirma que recebeu; nada é apagado antes disso.
   Se faltar energia, o evento continua de onde parou.
 end note

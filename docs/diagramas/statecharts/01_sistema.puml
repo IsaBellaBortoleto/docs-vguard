@@ -54,9 +54,9 @@ state "Ligado" as LIGADO <<grupo>> {
     }
     ||
     state "Envio dos dados" as ENVIO <<grupo>> {
-      state "Sem internet" as OFFLINE : guarda tudo no cartão
-      state "Enviando pelo 4G" as G4 : envia os dados,\nmas não as fotos
-      state "Enviando pelo Wi-Fi" as WIFI : envia tudo,\ninclusive as fotos
+      state "Sem internet" as OFFLINE : guarda os eventos com foto\nno cartão, mas a telemetria desse\nperíodo não vai ao servidor
+      state "Enviando pelo 4G" as G4 : envia telemetria, saúde\ne eventos com foto
+      state "Enviando pelo Wi-Fi" as WIFI : envia telemetria, saúde\ne eventos com foto
       [*] --> OFFLINE
       OFFLINE -down-> G4 : sinal de celular
       OFFLINE -down-> WIFI : Wi-Fi conhecido
@@ -76,6 +76,8 @@ LIGADO -up-> DESLIGADO : carro desligado\nou falta energia
 
 note bottom of LIGADO
   As três partes de "Funcionando" acontecem ao mesmo tempo.
+  Telemetria (1 vez por segundo) e saúde (a cada minuto) vão na hora e não são reenviadas.
+  Cada evento vai com a foto assim que é detectado e é reenviado até o servidor confirmar.
   Se faltar energia, nada do que já foi salvo no cartão se perde.
 end note
 

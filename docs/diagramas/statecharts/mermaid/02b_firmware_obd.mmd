@@ -64,8 +64,9 @@ stateDiagram-v2
         FALHA --> ESCUTANDO : depois de 10 segundos
     }
 
-    note right of ATIVO
-        O ESP32 só pergunta ao carro; nunca envia comandos para ele.
-        Só a falha ao perguntar conta para o bloqueio, pois com a rede incompatível ele nem transmite.
-        Este é o comportamento projetado: no firmware, ele ainda está sendo programado.
-    end note
+    state "Observações" as OBS
+    OBS : O ESP32 só pergunta ao carro, nunca envia comandos para ele.
+    OBS : Só a falha ao perguntar conta para o bloqueio, pois com a rede incompatível ele nem transmite.
+    OBS : Este é o comportamento projetado: no firmware, ele ainda está sendo programado.
+    classDef nota fill:#FFFFFF,stroke:#B39DDB,color:#4A4458
+    class OBS nota

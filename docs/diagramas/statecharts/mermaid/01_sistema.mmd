@@ -68,11 +68,11 @@ stateDiagram-v2
             state "Envio dos dados" as ENVIO
             state ENVIO {
                 state "Sem internet" as OFFLINE
-                OFFLINE : guarda tudo no cartão
+                OFFLINE : guarda os eventos com foto no cartão, mas a telemetria desse período não vai ao servidor
                 state "Enviando pelo 4G" as G4
-                G4 : envia os dados, mas não as fotos
+                G4 : envia telemetria, saúde e eventos com foto
                 state "Enviando pelo Wi-Fi" as WIFI
-                WIFI : envia tudo, inclusive as fotos
+                WIFI : envia telemetria, saúde e eventos com foto
                 [*] --> OFFLINE
                 OFFLINE --> G4 : sinal de celular
                 OFFLINE --> WIFI : Wi-Fi conhecido
@@ -84,7 +84,10 @@ stateDiagram-v2
         }
     }
 
-    note right of LIGADO
-        As três partes de "Funcionando" acontecem ao mesmo tempo.
-        Se faltar energia, nada do que já foi salvo no cartão se perde.
-    end note
+    state "Observações" as OBS
+    OBS : As três partes de "Funcionando" acontecem ao mesmo tempo.
+    OBS : Telemetria (1 vez por segundo) e saúde (a cada minuto) vão na hora e não são reenviadas.
+    OBS : Cada evento vai com a foto assim que é detectado e é reenviado até o servidor confirmar.
+    OBS : Se faltar energia, nada do que já foi salvo no cartão se perde.
+    classDef nota fill:#FFFFFF,stroke:#B39DDB,color:#4A4458
+    class OBS nota

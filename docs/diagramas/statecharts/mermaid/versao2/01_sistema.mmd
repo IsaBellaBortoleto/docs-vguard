@@ -46,7 +46,7 @@ stateDiagram-v2
 
     state LIGADO {
         state "Preparando" as PREPARANDO
-        PREPARANDO : recupera o que já estava salvo no cartão
+        PREPARANDO : recupera o cartão, liga o modem, espera a hora certa e acerta o relógio do ESP32
         state "Funcionando" as FUNCIONANDO
         [*] --> PREPARANDO
         PREPARANDO --> FUNCIONANDO : pronto
@@ -55,28 +55,40 @@ stateDiagram-v2
             state "Dados do carro" as CARRO
             state CARRO {
                 state "Lendo os dados do carro" as LENDO
-                LENDO : velocidade, rotação, posição e movimento
+                LENDO : velocidade, rotação e movimento
                 state "Sem dados do carro" as SEM_DADOS
                 [*] --> LENDO
                 LENDO --> SEM_DADOS : o carro parou de responder
                 SEM_DADOS --> LENDO : o carro voltou a responder
             }
             --
+            state "Posição (GPS)" as GPS
+            state GPS {
+                state "Sem posição" as SEM_POS
+                state "Com posição" as COM_POS
+                [*] --> SEM_POS
+                SEM_POS --> COM_POS : o GPS achou a posição
+                COM_POS --> SEM_POS : perdeu o sinal do GPS
+            }
+            --
             state "Motorista" as MOTORISTA
             state MOTORISTA {
                 state "Observando o motorista" as OBSERVANDO
+                state "Câmera ou detecção parada" as CAM_PARADA
                 [*] --> OBSERVANDO
                 OBSERVANDO --> OBSERVANDO : sono ou distração / registra com foto
+                OBSERVANDO --> CAM_PARADA : a câmera ou a detecção caiu
+                CAM_PARADA --> OBSERVANDO : volta sozinha
             }
             --
             state "Envio dos dados" as ENVIO
             state ENVIO {
                 state "Sem internet" as OFFLINE
-                OFFLINE : guarda tudo no cartão
+                OFFLINE : guarda os eventos com foto no cartão, mas a telemetria desse período não vai ao servidor
                 state "Enviando pelo 4G" as G4
-                G4 : envia os dados, mas não as fotos
+                G4 : envia telemetria, saúde e eventos com foto
                 state "Enviando pelo Wi-Fi" as WIFI
-                WIFI : envia tudo, inclusive as fotos
+                WIFI : envia telemetria, saúde e eventos com foto
                 [*] --> OFFLINE
                 OFFLINE --> G4 : sinal de celular
                 OFFLINE --> WIFI : Wi-Fi conhecido
@@ -88,7 +100,12 @@ stateDiagram-v2
         }
     }
 
-    note right of LIGADO
-        As três partes de "Funcionando" acontecem ao mesmo tempo.
-        Se faltar energia, nada do que já foi salvo no cartão se perde.
-    end note
+    state "Observações" as OBS
+    OBS : As quatro partes de "Funcionando" acontecem ao mesmo tempo.
+    OBS : A posição vem do GPS do módulo 4G, não do carro.
+    OBS : Se a câmera ou a detecção cair, os dados do carro continuam.
+    OBS : Telemetria (1 vez por segundo) e saúde (a cada minuto) vão na hora e não são reenviadas.
+    OBS : Cada evento vai com a foto assim que é detectado e é reenviado até o servidor confirmar.
+    OBS : Se faltar energia, nada do que já foi salvo no cartão se perde.
+    classDef nota fill:#FFFFFF,stroke:#F4A261,color:#4D4D4D
+    class OBS nota
