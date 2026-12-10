@@ -41,7 +41,7 @@ Nicolas Rossi Gariba \textbullet{} Isabela Bella Bortoleto \textbullet{} Pedro E
 
 \section*{Regras do vídeo}
 \begin{itemize}
-  \item Duração máxima de \textbf{10 min}, apresentação mais uma demonstração breve. Este roteiro soma \textbf{9:30}, com 30~s de folga.
+  \item Duração máxima de \textbf{10 min}, apresentação mais uma demonstração breve. Este roteiro soma \textbf{9:42}, com 18~s de folga.
   \item Logo da UTFPR, nome da disciplina e nome do curso no início e no fim. Fundo claro, pouco texto e muitas figuras.
   \item A demonstração vem \textbf{antes} das conclusões. Usar legendas para complementar as figuras e a demonstração.
   \item Pode ser gravado no Google Meet passando os slides, e ninguém precisa aparecer. Uma só voz narra o vídeo todo; a legenda de cada bloco credita o integrante responsável pela parte.
@@ -54,19 +54,19 @@ Nicolas Rossi Gariba \textbullet{} Isabela Bella Bortoleto \textbullet{} Pedro E
 \# & Bloco & Tempo & Duração & Frente creditada na legenda \\
 \midrule
 0 & Abertura & 0:00--0:15 & 0:15 & Equipe \\
-1 & Motivação (problema) & 0:15--0:55 & 0:40 & Equipe \\
-2 & Proposta: objetivos, requisitos e escopo & 0:55--1:45 & 0:50 & Equipe \\
-3 & Visão geral com diagrama de blocos & 1:45--2:25 & 0:40 & Equipe \\
-4 & Projeto mecânico & 2:25--3:00 & 0:35 & Thiago \\
-5 & Projeto de \textit{hardware} & 3:00--3:45 & 0:45 & Nicolas \\
-6 & Projeto de \textit{software} (\textit{statecharts}) & 3:45--5:00 & 1:15 & Nicolas, Pedro e Isabela \\
-7 & Integração e protótipo final & 5:00--5:40 & 0:40 & Thiago \\
-8 & \textbf{Demonstração} & 5:40--7:30 & 1:50 & Equipe \\
-9 & Conclusões e trabalhos futuros & 7:30--8:30 & 1:00 & Equipe \\
-10 & Cronograma, custos e gestão & 8:30--9:15 & 0:45 & Isabela \\
-11 & Encerramento & 9:15--9:30 & 0:15 & Equipe \\
+1 & Motivação (problema) & 0:15--0:50 & 0:35 & Equipe \\
+2 & Proposta: objetivos, requisitos, escopo e mercado & 0:50--1:45 & 0:55 & Equipe \\
+3 & Visão geral com diagrama de blocos & 1:45--2:20 & 0:35 & Equipe \\
+4 & Projeto mecânico & 2:20--2:55 & 0:35 & Thiago \\
+5 & Projeto de \textit{hardware} & 2:55--3:40 & 0:45 & Nicolas \\
+6 & Projeto de \textit{software} (\textit{statecharts}) & 3:40--4:47 & 1:07 & Nicolas e Pedro \\
+7 & Integração e protótipo final & 4:47--5:22 & 0:35 & Thiago \\
+8 & \textbf{Demonstração e painel \textit{web}} & 5:22--7:47 & 2:25 & Equipe; painel: Isabela \\
+9 & Conclusões e trabalhos futuros & 7:47--8:42 & 0:55 & Equipe \\
+10 & Cronograma, custos e gestão & 8:42--9:27 & 0:45 & Isabela \\
+11 & Encerramento & 9:27--9:42 & 0:15 & Equipe \\
 \midrule
- & \textbf{Total} & & \textbf{9:30} & \\
+ & \textbf{Total} & & \textbf{9:42} & \\
 \bottomrule
 \end{tabular}
 
@@ -89,185 +89,205 @@ V-GUARD \newline Oficinas de Integração 2 \newline Engenharia de Computação 
 Música de fundo baixa. Logo da UTFPR: \pendente{arquivo oficial}. \\
 \midrule
 
-\bloco{1. Motivação (0:15--0:55)}
-1a \newline 0:15--0:35 &
+\bloco{1. Motivação (0:15--0:50)}
+1a \newline 0:15--0:30 &
 \mini{figuras/img1.png} &
 Todos os anos, cerca de 1,19 milhão de pessoas morrem no trânsito no mundo. No Brasil, foram mais de 44 mil mortes só em 2019. &
 1,19 milhão de mortes por ano (OMS) \newline 44.529 mortes no Brasil em 2019 &
 Os números entram um de cada vez. Ilustração: Irasutoya (crédito na tela). \\
-1b \newline 0:35--0:55 &
+1b \newline 0:30--0:50 &
 \mini{figuras/img1.png} &
 Um estudo com câmeras e sensores em carros reais encontrou erro, cansaço ou distração em quase 90\% dos acidentes, e sono em cerca de um a cada dez. Hoje, quem gerencia uma frota costuma descobrir esses episódios só depois do acidente. &
 Fator humano em $\approx$90\% dos acidentes \newline Sono em $\approx$1 a cada 10 &
 Corte para a proposta. \\
 \midrule
 
-\bloco{2. Proposta (0:55--1:45)}
-2a \newline 0:55--1:15 &
+\bloco{2. Proposta (0:50--1:45)}
+2a \newline 0:50--1:07 &
 \afazer{Slide com o objetivo em uma frase e o logo do V-GUARD} &
 Nosso objetivo foi construir um protótipo que identifica, por uma câmera e sem contato com o motorista, sinais de cansaço e de distração, e relaciona cada ocorrência aos dados do veículo naquele momento, mesmo sem internet o tempo todo. &
 Objetivo: detectar fadiga e distração pela câmera e registrar cada ocorrência com os dados do veículo &
 --- \\
-2b \newline 1:15--1:30 &
-\afazer{Slide com 4 requisitos: RF07, RF09--RF13, RF14, RF28--RF30} &
-O sistema analisa as imagens na própria placa, grava cada evento com identificador, data, foto e telemetria, guarda tudo no cartão antes de enviar e usa o Wi-Fi ou o 4G quando houver conexão. &
-RF07 Análise local da imagem \newline RF09--13 Evento com foto e dados \newline RF14 Grava antes de enviar \newline RF28--30 Wi-Fi ou 4G &
+2b \newline 1:07--1:22 &
+\afazer{Slide com 4 requisitos, cada um com o objetivo específico que atende (coluna Objetivo do quadro do relatório)} &
+Cada requisito atende a um objetivo específico: analisar a imagem na própria placa, gravar o evento com foto e telemetria, guardar no cartão antes de enviar e usar o Wi-Fi ou o 4G. &
+RF07 Análise local $\rightarrow$ OE2 \newline RF09--13 Evento com foto e dados $\rightarrow$ OE3 \newline RF14 Grava antes de enviar $\rightarrow$ OE4 \newline RF28--30 Wi-Fi ou 4G $\rightarrow$ OE5 &
 Ícone para cada requisito. \\
-2c \newline 1:30--1:45 &
+2c \newline 1:22--1:35 &
 \afazer{Duas colunas: dentro do escopo (verde) e fora do escopo (vermelho)} &
 Fica fora do escopo atuar nos comandos do carro, identificar o motorista por biometria, transmitir vídeo contínuo ou emitir alertas em tempo real. &
 Faz: detecta, registra, funciona sem internet, mostra no painel \newline Não faz: atuar no carro, biometria, vídeo contínuo, alerta em tempo real &
-Corte para o diagrama. \\
+--- \\
+2d \newline 1:35--1:45 &
+\afazer{Slide: produtos do mercado $\times$ V-GUARD, só com os nomes, sem logos dos fabricantes} &
+No mercado, produtos como o Guardian e a câmera da Samsara são fechados e dependem da plataforma do fabricante. O V-GUARD é aberto. &
+Guardian (Seeing Machines) e câmera com IA (Samsara): fechados \newline V-GUARD: aberto, custo estimado de R\$ 1.343,97 &
+Comparação completa na Seção 2.3 do relatório. Corte para o diagrama. \\
 \midrule
 
-\bloco{3. Visão geral (1:45--2:25)}
-3a \newline 1:45--2:00 &
+\bloco{3. Visão geral (1:45--2:20)}
+3a \newline 1:45--1:57 &
 \mini{figuras/overview.png} &
-O funcionamento é este: o carro e a câmera geram os dados, cada evento é gravado no cartão de memória, e o painel web mostra tudo ao gestor. &
+O carro e a câmera geram os dados, cada evento é gravado no cartão de memória, e o painel web mostra tudo ao gestor. &
 Veículo + motorista $\rightarrow$ cartão $\rightarrow$ painel &
 Fotos da análise facial: Safarov et al., CC BY 4.0 (crédito na tela). \\
-3b \newline 2:00--2:25 &
+3b \newline 1:57--2:20 &
 \mini{figuras/diagramas/diagrama_funcional_oficial.png} &
 O equipamento tem duas caixas, ligadas por USB. Na caixa roxa, o ESP32 lê a rede CAN do carro pela tomada OBD-II e o acelerômetro. Na caixa laranja, a Raspberry Pi analisa a câmera, recebe a posição do modem 4G e envia os registros ao servidor. &
 \textcolor{roxo}{\textbf{Caixa roxa:}} ESP32, CAN, acelerômetro \newline \textcolor{laranja}{\textbf{Caixa laranja:}} Raspberry Pi 4, modem 4G com GNSS &
 Destacar cada caixa enquanto é citada. \\
 \midrule
 
-\bloco{4. Projeto mecânico (2:25--3:00)}
-4a \newline 2:25--2:45 &
+\bloco{4. Projeto mecânico (2:20--2:55)}
+4a \newline 2:20--2:40 &
 \mini{figuras/impressao/desenho_caixa_esp32.png} &
 As duas caixas foram impressas em 3D. A Raspberry Pi usa um case de código aberto, de três peças sem parafusos. A caixa do ESP32 foi modelada pela equipe: base de 100 por 100 por 35 milímetros, com um furo para os cabos. &
 Frente: Thiago \newline Caixa do ESP32: 100 $\times$ 100 $\times$ 35 mm, impressa no PROTO &
 Começar com o modelo do case da Pi (\texttt{modelo\_rasp\_case.png}) e passar para o desenho cotado. \\
-4b \newline 2:45--3:00 &
+4b \newline 2:40--2:55 &
 \mini{figuras/diagramas/posicionamento_pecas.jpg} &
 No carro, a caixa roxa fica sob o painel, junto à tomada OBD-II; a laranja, no console central, ligada aos 12 volts; e a câmera, abaixo do retrovisor. &
 Roxo: ESP32 \newline Laranja: Raspberry Pi \newline Verde: cabos &
 --- \\
 \midrule
 
-\bloco{5. Projeto de \textit{hardware} (3:00--3:45)}
-5a \newline 3:00--3:30 &
+\bloco{5. Projeto de \textit{hardware} (2:55--3:40)}
+5a \newline 2:55--3:25 &
 \mini{figuras/diagramas/esquematico_simplificado.png} &
 No esquemático, o ESP32 conversa com o módulo CAN MCP2515 pelo SPI, através de um conversor de nível, e lê o acelerômetro ADXL345 pelo I2C. Um carregador USB alimenta a Raspberry Pi, e um conversor separado alimenta só o modem, porque os picos de corrente do 4G poderiam reiniciar a Pi. &
 Frente: Nicolas \newline MCP2515 + TJA1050 (SPI) \newline ADXL345 (I\textsuperscript{2}C) \newline LM2596 só para o modem &
 Ampliar a parte do esquemático citada em cada frase. \\
-5b \newline 3:30--3:45 &
+5b \newline 3:25--3:40 &
 \afazer{Foto da placa universal do ESP32 (de cima, bem iluminada)} &
 Os componentes do ESP32 foram soldados em uma placa universal, com um leitor de cartão para guardar uma cópia local dos dados. &
 Placa universal com ESP32, CAN, acelerômetro e microSD &
 Foto \pendente{a tirar}. \\
 \midrule
 
-\bloco{6. Projeto de \textit{software} (3:45--5:00)}
-6a \newline 3:45--4:05 &
+\bloco{6. Projeto de \textit{software} (3:40--4:47)}
+6a \newline 3:40--4:00 &
 \mini{figuras/diagramas/01_sistema.png} &
 O comportamento do sistema está nestes \textit{statecharts}. No estado Funcionando, quatro regiões rodam em paralelo. Assim, se a câmera falhar, a leitura do veículo continua, e os registros no cartão não se perdem. &
 \textit{Statechart} geral: quatro regiões em paralelo &
 --- \\
-6b \newline 4:05--4:20 &
+6b \newline 4:00--4:15 &
 \mini{figuras/diagramas/02_firmware_esp32.png} &
 No ESP32, o firmware consulta os parâmetros OBD-II, lê o acelerômetro e envia tudo à Raspberry Pi em linhas de texto com número de sequência e soma de verificação. &
 Frente: Nicolas \newline \textit{Firmware} do ESP32 &
 --- \\
-6c \newline 4:20--4:37 &
+6c \newline 4:15--4:32 &
 \mini{figuras/diagramas/03_visao.png} &
 Na Pi, o MediaPipe encontra os pontos do rosto. A boca aberta por mais de um segundo e meio indica bocejo, ou seja, fadiga. A cabeça virada além do limite por dois segundos indica distração. &
 Frente: Pedro \newline Fadiga: boca $>$ 60\% da largura por 1,5 s \newline Distração: \textit{yaw} $>$ 25° ou \textit{pitch} $>$ 20° por 2 s &
 Se houver, mostrar um quadro real com os pontos do MediaPipe \pendente{captura}. \\
-6d \newline 4:37--4:52 &
+6d \newline 4:32--4:47 &
 \mini{figuras/diagramas/04_gerenciador_eventos.png} &
 Cada evento é gravado no cartão com a foto e dez segundos de telemetria antes e depois. Os dados seguem por MQTT, a foto por HTTPS, e, sem rede, o evento espera no cartão. &
 Gravar $\rightarrow$ esperar a janela $\rightarrow$ MQTT $\rightarrow$ foto por HTTPS &
---- \\
-6e \newline 4:52--5:00 &
-\mini{figuras/painel-frota.png} &
-No servidor, o painel web mostra a frota, os eventos, as fotos e o trajeto. &
-Frente: Isabela \newline Painel \textit{web} &
-Corte para o protótipo. \\
+O painel \textit{web} aparece na demonstração (cenas 8d a 8h). Corte para o protótipo. \\
 \midrule
 
-\bloco{7. Integração e protótipo final (5:00--5:40)}
-7a \newline 5:00--5:15 &
+\bloco{7. Integração e protótipo final (4:47--5:22)}
+7a \newline 4:47--4:57 &
 \afazer{Fotos do protótipo montado fora do carro e instalado no carro} &
 Este é o protótipo montado e, em seguida, instalado no carro: as duas caixas, a câmera e o modem formam o V-GUARD completo. &
 Frente: Thiago \newline V-GUARD montado e instalado &
 Fotos \pendente{a tirar}. Sem a placa do carro. \\
-7b \newline 5:15--5:40 &
+7b \newline 4:57--5:22 &
 \mini{figuras/ensaios/eventos_sessao.png} &
 Entre 10 de novembro e 7 de dezembro, o sistema completo rodou em cinco sessões, três com uma ECU simulada e duas em um carro. O servidor recebeu 108 eventos, todos com foto e nenhum repetido, e o tempo mediano até chegar ao servidor foi de 12,2 segundos. &
 5 sessões \newline 108 eventos, todos com foto \newline Mediana de 12,2 s até o servidor &
 Corte para a demonstração. \\
 \midrule
 
-\bloco{8. Demonstração (5:40--7:30)}
-8a \newline 5:40--5:55 &
+\bloco{8. Demonstração e painel \textit{web} (5:22--7:47)}
+8a \newline 5:22--5:37 &
 \afazer{Tomada 1: carro com o V-GUARD instalado; ignição liga; painel mostra o carro online} &
 Agora, a demonstração. Com a ignição ligada, o V-GUARD inicia sozinho, e o carro aparece online no painel. &
 Ignição ligada $\rightarrow$ V-GUARD online &
 Tela dividida: carro à esquerda, painel à direita. \\
-8b \newline 5:55--6:20 &
+8b \newline 5:37--5:57 &
 \afazer{Tomada 2: motorista boceja de forma prolongada; evento de fadiga chega ao painel com foto} &
 O motorista boceja de forma prolongada. Depois de um segundo e meio, a Raspberry Pi registra um evento de fadiga, e em poucos segundos ele aparece no painel, com a foto. &
 Bocejo por mais de 1,5 s $\rightarrow$ evento de \textbf{fadiga} &
-Mostrar o relógio ou o horário do evento para evidenciar o atraso. \\
-8c \newline 6:20--6:45 &
+Mostrar o horário do evento para evidenciar o atraso. \\
+8c \newline 5:57--6:17 &
 \afazer{Tomada 3: motorista vira a cabeça por mais de 2 s; evento de distração} &
 Agora, o motorista vira a cabeça para o lado por mais de dois segundos, e o sistema registra um evento de distração. &
 Cabeça virada por mais de 2 s $\rightarrow$ evento de \textbf{distração} &
---- \\
-8d \newline 6:45--7:05 &
-\afazer{Tomada 4: detalhe do evento no painel, com velocidade, rotação e trajeto} &
-No detalhe do evento, o painel mostra a velocidade e a rotação lidas pelo OBD-II nos segundos antes e depois, e o trajeto do veículo. &
-Velocidade e rotação do OBD-II \newline Trajeto do veículo &
-Usar um trecho sem endereço identificável. \\
-8e \newline 7:05--7:30 &
+Corte para a gravação de tela do painel. \\
+8d \newline 6:17--6:32 &
+\mini{figuras/painel-frota.png} &
+O painel é protegido por senha, pois mostra o rosto dos motoristas. A tela da frota resume os carros andando, os sem contato e os alertas do dia, e o mapa mostra onde cada um está. &
+Frente: Isabela \newline Tela da frota: carros, em movimento, sem contato, alertas em 24 h, mapa &
+Tomada 4a. Mostrar a tela de login sem digitar a senha na imagem. No mapa, só carros simulados ou o mapa sem zoom. \\
+8e \newline 6:32--6:47 &
+\mini{figuras/painel-carro.png} &
+Ao escolher um carro, o painel mostra a saúde do equipamento, como cartão, conexão e registros a enviar, e os mostradores de rotação, velocidade e temperatura do motor, lidos pelo OBD-II. &
+Saúde: pendentes, cartão SD, conexão, temperatura da Pi \newline Motor: rotação, velocidade, arrefecimento e outros PIDs &
+Tomada 4b. Passar o cursor pelos cartões de saúde e depois pelos mostradores. \\
+8f \newline 6:47--7:02 &
+\mini{figuras/painel-carro2.png} &
+Abaixo fica a lista de eventos de fadiga, distração e ausência de rosto. Ao clicar em um, aparecem a foto, o horário, a pontuação e as leituras dos sensores naquele instante. &
+Fadiga $\cdot$ Distração $\cdot$ Sem rosto \newline Foto, horário, \textit{score} e sensores &
+Tomada 4c. Abrir o evento da tomada 2, cujo motorista autorizou a imagem. \\
+8g \newline 7:02--7:12 &
+\afazer{Tomada 4d: gráfico da janela de $\pm$10 s do evento, ampliado} &
+O gráfico mostra dez segundos antes e depois do evento. Sem rosto por um minuto, com o carro andando, também vira evento. &
+Janela de $\pm$10 s \newline Sem rosto por 1 min com o carro andando &
+Ampliar o gráfico na edição. \\
+8h \newline 7:12--7:27 &
+\mini{figuras/painel-evento.png} &
+Por fim, escolhendo o período, de uma hora a sete dias, o mapa traça o trajeto com os eventos marcados, e os gráficos mostram a velocidade e a rotação. Arrastando, dá para aproximar um trecho. &
+Período: 1 h, 5 h, 24 h ou 7 dias \newline Trajeto com eventos \newline Velocidade e rotação &
+Tomada 4e, com um carro simulado: o trajeto real não aparece. Arrastar sobre o gráfico para mostrar o zoom. \\
+8i \newline 7:27--7:47 &
 \afazer{Tomada 5 (opcional): 4G desligado, evento registrado; conexão volta e o evento chega com foto} &
-Sem conexão, o evento fica guardado no cartão. Quando a rede volta, ele é enviado com a foto, sem duplicar. Nos ensaios, um evento ficou dez dias no cartão e chegou inteiro ao servidor. &
+Sem conexão, o evento fica guardado no cartão. Quando a rede volta, ele é enviado com a foto, sem duplicar. Nos ensaios, um evento ficou dez dias no cartão e chegou inteiro. &
 Sem rede: guarda no cartão \newline Com rede: envia, sem duplicar &
 Se não der para gravar, usar o gráfico \texttt{ensaios/atraso\_envio.png} com a mesma fala. \\
 \midrule
 
-\bloco{9. Conclusões (7:30--8:30)}
-9a \newline 7:30--7:45 &
+\bloco{9. Conclusões (7:47--8:42)}
+9a \newline 7:47--8:00 &
 \afazer{Slide: objetivo alcançado, com ícone de confirmação} &
 O objetivo foi alcançado: o V-GUARD detecta bocejos e desvios da cabeça e registra cada ocorrência com foto e dados do veículo, mesmo sem internet. &
 Objetivo alcançado &
 --- \\
-9b \newline 7:45--8:10 &
+9b \newline 8:00--8:25 &
 \afazer{Slide: plano $\times$ versão final, 3 linhas do quadro de modificações} &
 Três mudanças em relação ao plano merecem destaque. O cabo da câmera infravermelha era curto para a caixa, e o vídeo final usa uma webcam, que não enxerga no escuro. A IMU de seis eixos não estava disponível e deu lugar a um acelerômetro. E as fotos passaram a ir também pelo 4G, a pedido do professor. &
 Câmera OV5647 $\rightarrow$ \textit{webcam} (cabo curto) \newline IMU 6 eixos $\rightarrow$ ADXL345 (indisponível) \newline Fotos só Wi-Fi $\rightarrow$ Wi-Fi ou 4G (pedido do professor) &
 O quadro completo está no relatório. \\
-9c \newline 8:10--8:30 &
+9c \newline 8:25--8:42 &
 \afazer{Slide: não alcançado e trabalhos futuros} &
-As extensões opcionais, como a detecção de frenagens, não foram feitas, porque o plano as condicionava à validação do núcleo. Ficam como trabalhos futuros a câmera com visão noturna, a leitura intermitente no Voyage e essas extensões. &
+As extensões opcionais, como a detecção de frenagens, ficaram de fora, porque dependiam da validação do núcleo. Ficam para o futuro a câmera com visão noturna, a leitura intermitente no Voyage e essas extensões. &
 Não feito: RF33--RF37 (opcionais) \newline Futuro: visão noturna, OBD-II no Voyage, frenagens e gravidade &
 Corte para a gestão. \\
 \midrule
 
-\bloco{10. Cronograma, custos e gestão (8:30--9:15)}
-10a \newline 8:30--8:45 &
+\bloco{10. Cronograma, custos e gestão (8:42--9:27)}
+10a \newline 8:42--8:54 &
 \mini{figuras/gestao/gantt.png} &
-O projeto foi planejado em 109 tarefas e 12 etapas, de agosto a dezembro, com um responsável por frente e reuniões semanais previstas. &
-Frente: Isabela \newline 109 tarefas, 12 etapas, 17/08 a 16/12 &
---- \\
-10b \newline 8:45--9:00 &
+O projeto foi planejado em 109 tarefas e 12 etapas, de agosto a dezembro, com um responsável por frente. O cronograma completo está no link. &
+Frente: Isabela \newline 109 tarefas, 12 etapas, 17/08 a 16/12 \newline Cronograma: link na descrição &
+Pôr o link da planilha na descrição do vídeo. \\
+10b \newline 8:54--9:12 &
 \afazer{Tabela: horas previstas $\times$ efetivas, total e por integrante} &
-Estavam previstas 932 horas, cerca de 233 por integrante. O tempo efetivo foi de \pendente{X} horas no total, com \pendente{horas de cada integrante}. &
-Previsto: 932,1 h (233 h cada) \newline Efetivo: \pendente{total e por integrante} &
-\textbf{Obrigatório pelo PDF.} Preencher antes de gravar. \\
-10c \newline 9:00--9:15 &
+Estavam previstas 932 horas, cerca de 233 por integrante. A execução efetiva somou 1.207 horas, cerca de 30\% a mais, entre 291 e 313 horas por pessoa. &
+Previsto: 932,1 h (233 h cada) \newline Efetivo: 1.207,0 h \newline Nicolas 312,5 h $\cdot$ Isabela 298,0 h \newline Pedro 305,5 h $\cdot$ Thiago 291,0 h &
+\textbf{Obrigatório pelo PDF.} O relatório traz só o total; as horas por integrante vêm da planilha da equipe. \\
+10c \newline 9:12--9:27 &
 \afazer{Slide: custo estimado $\times$ real} &
-O custo estimado era de 1.256 reais, e o gasto real foi de 397, porque a equipe já tinha a Raspberry Pi, o ESP32, o cartão e o chip. &
-Estimado: R\$ 1.256,20 \newline Real: R\$ 397,01 &
+O custo estimado das peças era de 1.344 reais, e o gasto real foi de 397, porque a equipe já tinha a Raspberry Pi, o ESP32, o cartão e o chip. &
+Estimado: R\$ 1.343,97 \newline Real: R\$ 397,01 &
 --- \\
 \midrule
 
-\bloco{11. Encerramento (9:15--9:30)}
-11 \newline 9:15--9:30 &
+\bloco{11. Encerramento (9:27--9:42)}
+11 \newline 9:27--9:42 &
 \afazer{Logo da UTFPR + logo do V-GUARD, nomes e links} &
-O V-GUARD mostra que dá para registrar momentos de risco ao volante com componentes acessíveis. Obrigado! &
+O V-GUARD mostra que dá para registrar momentos de risco ao volante com componentes comuns e código aberto. Obrigado! &
 Oficinas de Integração 2 --- Engenharia de Computação --- UTFPR \newline Equipe \newline GitHub: V-guard-org \newline Blog no Notion &
 Música sobe e termina. \\
 \end{longtable}
@@ -279,7 +299,15 @@ Música sobe e termina. \\
   \item \textbf{Tomada 1:} o V-GUARD instalado no carro, mostrando a câmera e as duas caixas. A ignição liga, e outra câmera ou uma gravação de tela mostra o painel com o carro online.
   \item \textbf{Tomada 2:} o motorista boceja por mais de 1,5~s. Gravar a tela do painel até o evento de fadiga aparecer com a foto.
   \item \textbf{Tomada 3:} o motorista vira a cabeça para o lado por mais de 2~s. Gravar até o evento de distração aparecer.
-  \item \textbf{Tomada 4:} abrir o detalhe de um evento no painel, com a velocidade e a rotação do OBD-II e o trajeto. Escolher um trecho sem endereço identificável.
+  \item \textbf{Tomada 4, gravação de tela do painel (cerca de 70~s na edição), em cinco trechos:}
+  \begin{enumerate}[label=\alph*)]
+    \item tela de login, sem a senha visível, e a tela da frota, com os cartões e o mapa;
+    \item um carro aberto: cartões de saúde e mostradores de rotação, velocidade e arrefecimento, com os outros PIDs;
+    \item lista de eventos e detalhe do evento da tomada 2, com foto, horário, \textit{score} e sensores;
+    \item gráfico da janela de $\pm$10~s do evento e, se houver, um evento ``sem rosto'';
+    \item troca de período (1~h, 5~h, 24~h, 7~dias), trajeto com os eventos marcados e zoom arrastando sobre a telemetria.
+  \end{enumerate}
+  Nos trechos com mapa (a, e), usar um carro simulado ou o mapa sem zoom: o trajeto real não pode aparecer.
   \item \textbf{Tomada 5 (opcional):} desligar o 4G e o Wi-Fi, provocar um evento, religar a conexão e gravar o evento chegando com a foto.
 \end{enumerate}
 Cuidados: sem a placa do carro, sem mapa com endereço e sem o rosto de terceiros. O rosto do motorista só aparece com a autorização dele. Provocar bocejos e desvios da cabeça só com o carro parado; nos trechos em movimento, outra pessoa dirige sem simular nada, e quem filma não dirige. O passo a passo da gravação está em \texttt{docs/CHECKLIST\_GRAVACAO.md}.
@@ -291,12 +319,14 @@ Cuidados: sem a placa do carro, sem mapa com endereço e sem o rosto de terceiro
 \midrule
 $\square$ & Logo oficial da UTFPR & \pendente{falta o arquivo} \\
 $\checkmark$ & Logo do V-GUARD & \texttt{figuras/logo/v-guard-horizontal.png} \\
-$\checkmark$ & Figuras do relatório (motivação, diagramas, desenhos, \textit{statecharts}, gráficos, Gantt) & em \texttt{figuras/} \\
+$\checkmark$ & Figuras do relatório (motivação, diagramas, desenhos, \textit{statecharts}, gráficos, Gantt, telas do painel) & em \texttt{figuras/} \\
+$\square$ & Link da planilha do cronograma na descrição do vídeo & \pendente{a colocar} \\
 $\square$ & Foto da placa universal do ESP32 & \pendente{a tirar} \\
 $\square$ & Fotos do protótipo montado e instalado & \pendente{a tirar} \\
 $\square$ & Quadro real com os pontos do MediaPipe (opcional) & \pendente{a capturar} \\
-$\square$ & Tomadas 1 a 4 da demonstração (5 é opcional) & \pendente{a gravar} \\
-$\square$ & Horas efetivas, total e por integrante & \pendente{a levantar} (obrigatório) \\
+$\square$ & Tomadas 1 a 3 da demonstração (5 é opcional) & \pendente{a gravar} \\
+$\square$ & Tomada 4: gravação de tela de todas as telas do painel & \pendente{a gravar} \\
+$\checkmark$ & Horas efetivas, total e por integrante & 1.207,0~h no total; por integrante na cena 10b \\
 $\square$ & Música de fundo livre de direitos & \pendente{escolher} \\
 \bottomrule
 \end{tabular}
