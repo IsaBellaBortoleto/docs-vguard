@@ -179,7 +179,7 @@ Frente: Nicolas \newline \textit{Firmware} do ESP32 &
 \mini{figuras/diagramas/03_visao.png} &
 Na Pi, o MediaPipe encontra os pontos do rosto. A boca aberta por mais de um segundo e meio indica bocejo, ou seja, fadiga. A cabeça virada além do limite por dois segundos indica distração. &
 Frente: Pedro \newline Fadiga: boca $>$ 60\% da largura por 1,5 s \newline Distração: \textit{yaw} $>$ 25° ou \textit{pitch} $>$ 20° por 2 s &
-Se houver, mostrar um quadro real com os pontos do MediaPipe \pendente{captura}. \\
+Depois do \textit{statechart}, mostrar o quadro real com os pontos do MediaPipe, capturado na calibração (\texttt{quadro-mediapipe-recorte.png}). \\
 6d \newline 4:32--4:47 &
 \mini{figuras/diagramas/04_gerenciador_eventos.png} &
 Cada evento é gravado no cartão com a foto e dez segundos de telemetria antes e depois. Os dados seguem por MQTT, a foto por HTTPS, e, sem rede, o evento espera no cartão. &
@@ -189,14 +189,14 @@ O painel \textit{web} aparece na demonstração (cenas 8d a 8h). Corte para o pr
 
 \bloco{7. Integração e protótipo final (4:47--5:22)}
 7a \newline 4:47--4:57 &
-\afazer{Fotos do protótipo montado fora do carro e instalado no carro} &
-Este é o protótipo montado e, em seguida, instalado no carro: as duas caixas, a câmera e o modem formam o V-GUARD completo. &
+\mini{figuras/vguard-montado.png}\newline\mini{figuras/vguard-instalado1.png} &
+Este é o protótipo montado e, em seguida, instalado no carro: a Raspberry Pi no console e a caixa do ESP32 junto à tomada OBD-II. &
 Frente: Thiago \newline V-GUARD montado e instalado &
-Fotos \pendente{a tirar}. Sem a placa do carro. \\
+Mostrar também \texttt{vguard-instalado2.png} (caixa do ESP32). \\
 7b \newline 4:57--5:22 &
 \mini{figuras/ensaios/eventos_sessao.png} &
-Entre 10 de novembro e 7 de dezembro, o sistema completo rodou em cinco sessões, três com uma ECU simulada e duas em um carro. O servidor recebeu 108 eventos, todos com foto e nenhum repetido, e o tempo mediano até chegar ao servidor foi de 12,2 segundos. &
-5 sessões \newline 108 eventos, todos com foto \newline Mediana de 12,2 s até o servidor &
+Entre 10 de novembro e 12 de dezembro, o sistema completo rodou em sete sessões, duas com dados reais do carro e as outras com uma ECU simulada. O servidor recebeu 314 eventos, nenhum repetido, e, com conexão, cada um chegou em cerca de 12 segundos. &
+7 sessões (2 com dados reais do carro) \newline 314 eventos, nenhum repetido \newline Cerca de 12 s até o servidor, com conexão &
 Corte para a demonstração. \\
 \midrule
 
@@ -322,8 +322,8 @@ $\checkmark$ & Logo do V-GUARD & \texttt{figuras/logo/v-guard-horizontal.png} \\
 $\checkmark$ & Figuras do relatório (motivação, diagramas, desenhos, \textit{statecharts}, gráficos, Gantt, telas do painel) & em \texttt{figuras/} \\
 $\square$ & Link da planilha do cronograma na descrição do vídeo & \pendente{a colocar} \\
 $\square$ & Foto da placa universal do ESP32 & \pendente{a tirar} \\
-$\square$ & Fotos do protótipo montado e instalado & \pendente{a tirar} \\
-$\square$ & Quadro real com os pontos do MediaPipe (opcional) & \pendente{a capturar} \\
+$\checkmark$ & Fotos do protótipo montado e instalado & \texttt{figuras/vguard-montado.png}, \texttt{vguard-instalado1.png} \\
+$\checkmark$ & Quadro real com os pontos do MediaPipe & \texttt{figuras/quadro-mediapipe-recorte.png} \\
 $\square$ & Tomadas 1 a 3 da demonstração (5 é opcional) & \pendente{a gravar} \\
 $\square$ & Tomada 4: gravação de tela de todas as telas do painel & \pendente{a gravar} \\
 $\checkmark$ & Horas efetivas, total e por integrante & 1.207,0~h no total; por integrante na cena 10b \\

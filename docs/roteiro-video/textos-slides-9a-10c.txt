@@ -1,0 +1,60 @@
+TEXTOS DOS SLIDES - CENAS 9a A 10c DO ROTEIRO
+(textos curtos para a tela; a fala completa de cada cena está no roteiro-video.tex)
+
+
+=== 9a. OBJETIVO ALCANÇADO (7:47-8:00) ===
+[ícone de confirmação: um "check" verde grande]
+
+Objetivo alcançado
+
+- Detecta bocejos e desvios da cabeça pela câmera
+- Registra cada ocorrência com foto e dados do veículo
+- Funciona sem internet e envia quando a conexão volta
+
+
+=== 9b. PLANO x VERSÃO FINAL (8:00-8:25) ===
+Título: O que mudou em relação ao plano
+
+PLANO                      VERSÃO FINAL               POR QUÊ
+Câmera OV5647 (IR)    ->   Webcam USB                 Cabo flat curto para a caixa
+IMU de 6 eixos        ->   Acelerômetro ADXL345       IMU indisponível
+Fotos só pelo Wi-Fi   ->   Fotos pelo Wi-Fi ou 4G     Pedido do professor
+
+(Rodapé, opcional: "Quadro completo das modificações no relatório")
+
+
+=== 9c. NÃO ALCANÇADO E TRABALHOS FUTUROS (8:25-8:42) ===
+NÃO ALCANÇADO
+- Extensões opcionais (RF33 a RF37): frenagens e acelerações bruscas,
+  colisões, gravidade dos eventos
+  -> dependiam da validação do núcleo
+
+TRABALHOS FUTUROS
+- Câmera com visão noturna (cabo mais longo ou caixa adaptada)
+- Investigar a leitura intermitente do OBD-II no Voyage
+- Ventilação ou dissipador na caixa da Pi (chegou a 76,4 °C)
+- Implementar as extensões opcionais
+
+
+=== 10b. HORAS PREVISTAS x EFETIVAS (8:54-9:12) ===
+Título: Tempo do projeto
+
+Integrante     Previsto    Efetivo
+Nicolas        233,0 h     312,5 h
+Isabela        233,0 h     298,0 h
+Pedro          233,0 h     305,5 h
+Thiago         233,0 h     291,0 h
+TOTAL          932,1 h     1.207,0 h   (cerca de 30% a mais)
+
+(Rodapé: "Previsto: 717 h + 30% de margem")
+
+
+=== 10c. CUSTO ESTIMADO x REAL (9:12-9:27) ===
+Título: Custos
+
+Estimado:   R$ 1.343,97
+Real:       R$ 397,01
+
+Por que a diferença: a equipe já tinha a Raspberry Pi 4, o ESP32,
+o cartão microSD e o chip; as caixas foram impressas sem custo
+no Laboratório PROTO da UTFPR.

@@ -1,0 +1,75 @@
+TEXTOS DOS SLIDES - CENAS 2a A 2d DO ROTEIRO
+(textos curtos para a tela; a fala completa de cada cena está no roteiro-video.tex)
+
+
+=== 2a. OBJETIVO (0:50-1:07) ===
+[logo do V-GUARD no topo]
+
+Objetivo
+
+Detectar sinais de cansaço e de distração do motorista por uma câmera,
+sem contato, e registrar cada ocorrência com os dados do veículo,
+mesmo sem internet o tempo todo.
+
+
+=== 2b. REQUISITOS E OBJETIVOS (1:07-1:22) ===
+Título: Requisitos principais
+
+RF07        Analisa as imagens do motorista na própria placa
+            -> OE2: identificar bocejo, cabeça desviada ou rosto ausente
+
+RF09-RF13   Gera um evento com identificador, data, hora, foto e dados do veículo
+            -> OE3: registrar cada ocorrência
+
+RF14        Grava tudo no cartão antes de tentar enviar
+            -> OE4: não perder registros sem energia ou sem conexão
+
+RF28-RF30   Envia ao servidor pelo Wi-Fi ou pelo 4G
+            -> OE5: enviar sempre que houver conexão
+
+(Rodapé, opcional: "Lista completa de requisitos e objetivos no relatório")
+
+
+=== 2c. ESCOPO (1:22-1:35) ===
+Título: O que o V-GUARD faz e o que não faz
+
+DENTRO DO ESCOPO (verde)
+- Detecta fadiga e distração pela câmera, sem contato
+- Lê velocidade e rotação pela tomada OBD-II
+- Registra posição e movimentos pelo GPS e pelo acelerômetro
+- Gera eventos com foto e dados do veículo
+- Funciona sem internet e envia quando houver conexão
+- Mostra tudo em um painel web
+
+FORA DO ESCOPO (vermelho)
+- Atuar nos comandos do carro
+- Identificar o motorista por biometria
+- Transmitir vídeo contínuo
+- Emitir alertas em tempo real ao motorista
+- Usar sensores no corpo do motorista
+- Ser homologado como produto automotivo
+
+
+=== 2d. MERCADO x V-GUARD (1:35-1:45) ===
+Título: Produtos do mercado x V-GUARD
+
+PRODUTOS DO MERCADO
+- Guardian (Seeing Machines): câmera para frotas; detecta sonolência e
+  distração, alerta com som, luz e vibração do assento, e envia o vídeo
+  a uma central 24 h
+- Câmera com IA de duas faces (Samsara): detecta sonolência, alerta na
+  cabine e avisa o gestor por e-mail ou mensagem
+- Fechados e dependentes da plataforma do fabricante
+
+V-GUARD
+- Aberto
+- Processa a imagem no próprio equipamento
+- Funciona sem internet
+- Liga cada evento aos dados do OBD-II
+- Custo estimado: R$ 1.343,97 em componentes
+
+Nomes para pesquisar imagens:
+- "Seeing Machines Guardian" (Guardian Generation 3)
+- "Samsara Dual-Facing AI Dash Cam"
+Use fotos de divulgação dos produtos (sem os logos das empresas) e cite a
+fonte na tela ou nos créditos finais.
