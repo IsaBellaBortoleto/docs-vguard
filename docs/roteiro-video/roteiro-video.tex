@@ -135,7 +135,7 @@ Fotos da análise facial: Safarov et al., CC BY 4.0 (crédito na tela). \\
 \mini{figuras/diagramas/diagrama_funcional_oficial.png} &
 O equipamento tem duas caixas, ligadas por USB. Na caixa roxa, o ESP32 lê a rede CAN do carro pela tomada OBD-II e o acelerômetro. Na caixa laranja, a Raspberry Pi analisa a câmera, recebe a posição do modem 4G e envia os registros ao servidor. &
 \textcolor{roxo}{\textbf{Caixa roxa:}} ESP32, CAN, acelerômetro \newline \textcolor{laranja}{\textbf{Caixa laranja:}} Raspberry Pi 4, modem 4G com GNSS &
-Destacar cada caixa enquanto é citada. \\
+Destacar cada caixa enquanto é citada. \pendente{trocar a imagem quando a equipe exportar o diagrama sem a caixa do conversor de nível} \\
 \midrule
 
 \bloco{4. Projeto mecânico (2:20--2:55)}
@@ -154,9 +154,11 @@ Roxo: ESP32 \newline Laranja: Raspberry Pi \newline Verde: cabos &
 \bloco{5. Projeto de \textit{hardware} (2:55--3:40)}
 5a \newline 2:55--3:25 &
 \mini{figuras/diagramas/esquematico_simplificado.png} &
-No esquemático, o ESP32 conversa com o módulo CAN MCP2515 pelo SPI, através de um conversor de nível, e lê o acelerômetro ADXL345 pelo I2C. Um carregador USB alimenta a Raspberry Pi, e um conversor separado alimenta só o modem, porque os picos de corrente do 4G poderiam reiniciar a Pi. &
+% Sem conversor de nível (confirmado pela equipe em 13/12):
+% No esquemático, o ESP32 conversa com o módulo CAN MCP2515 pelo SPI, através de um conversor de nível, e lê o acelerômetro ADXL345 pelo I2C. Um carregador USB alimenta a Raspberry Pi, e um conversor separado alimenta só o modem, porque os picos de corrente do 4G poderiam reiniciar a Pi. &
+No esquemático, o ESP32 conversa com o módulo CAN MCP2515 pelo SPI e lê o acelerômetro ADXL345 pelo I2C. Um carregador USB alimenta a Raspberry Pi, e um conversor separado alimenta só o modem, porque os picos de corrente do 4G poderiam reiniciar a Pi. &
 Frente: Nicolas \newline MCP2515 + TJA1050 (SPI) \newline ADXL345 (I\textsuperscript{2}C) \newline LM2596 só para o modem &
-Ampliar a parte do esquemático citada em cada frase. \\
+Ampliar a parte do esquemático citada em cada frase. \pendente{a narração já gravada cita o conversor de nível (2:19--2:21 da legenda): regravar ou cortar} \\
 5b \newline 3:25--3:40 &
 \afazer{Foto da placa universal do ESP32 (de cima, bem iluminada)} &
 Os componentes do ESP32 foram soldados em uma placa universal, com um leitor de cartão para guardar uma cópia local dos dados. &

@@ -222,12 +222,13 @@ def build():
         b.append(pin(1420, y, "r", esp_label))
         b.append(pin(1560, y, "l", can_label))
         b.append(wire([(1420, y), (1560, y)], cls))
-    # conversor de nível por cima dos fios do SPI: 3,3 V do lado do ESP32, 5 V do lado do módulo CAN
-    b.append(t(1490, 290, "conversor de nível", "ts", "middle"))
-    b.append('<rect class="comp" x="1450" y="298" width="80" height="114" rx="4"/>')
-    b.append(t(1490, 340, "3,3 V", "t", "middle"))
-    b.append(t(1490, 358, "↔", "t", "middle"))
-    b.append(t(1490, 376, "5 V", "t", "middle"))
+    # Sem conversor de nível (confirmado pela equipe em 13/12): o SPI do módulo CAN vai direto ao ESP32.
+    # # conversor de nível por cima dos fios do SPI: 3,3 V do lado do ESP32, 5 V do lado do módulo CAN
+    # b.append(t(1490, 290, "conversor de nível", "ts", "middle"))
+    # b.append('<rect class="comp" x="1450" y="298" width="80" height="114" rx="4"/>')
+    # b.append(t(1490, 340, "3,3 V", "t", "middle"))
+    # b.append(t(1490, 358, "↔", "t", "middle"))
+    # b.append(t(1490, 376, "5 V", "t", "middle"))
 
     # ---------- cartão microSD do ESP32 ----------
     esp_sd = [(530, "GPIO26 · CS", "CS", "cspi"), (560, "GPIO33 · MOSI", "MOSI", "cspi"),
@@ -266,7 +267,7 @@ def build():
     notes = ["Todos os GND são o mesmo ponto (GND comum).",
              "O cabo USB entre a Pi e o ESP32 leva os dados, o 5 V e o GND: sem fios de UART nem fusível nessa linha.",
              "O GPS é o do próprio módulo 4G: a antena GNSS liga direto nele. A Pi liga o modem pelo PWRKEY.",
-             "O conversor de nível protege o ESP32 (3,3 V) dos 5 V do módulo CAN.",
+             # "O conversor de nível protege o ESP32 (3,3 V) dos 5 V do módulo CAN.",
              "O microSD de 128 GB da Pi fica no slot interno e não aparece como ligação."]
     b.append(t(1160, 800, "NOTAS", "tb"))
     b += [t(1160, 826 + 22 * i, n) for i, n in enumerate(notes)]
